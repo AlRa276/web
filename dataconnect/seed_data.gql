@@ -1,0 +1,104 @@
+mutation SeedData @transaction @auth(level: USER, insecureReason: "Seed data operations are administrative and should only be performed by authenticated users.") {
+  user1: user_insert(data: {
+    id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+    displayName: "Alice Smith",
+    email: "alice.smith@example.com",
+    createdAt: "2023-01-15T10:00:00Z",
+    photoUrl: "https://example.com/alice.jpg"
+  })
+  user2: user_insert(data: {
+    id: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+    displayName: "Bob Johnson",
+    email: "bob.johnson@example.com",
+    createdAt: "2023-02-20T11:30:00Z",
+    photoUrl: "https://example.com/bob.jpg"
+  })
+  recipe1: recipe_insert(data: {
+    id: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+    creator: {id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"},
+    title: "Classic Tomato Pasta",
+    description: "A simple and delicious tomato pasta recipe.",
+    category: "Italian",
+    prepTimeMinutes: 15,
+    cookTimeMinutes: 25,
+    servings: 4,
+    createdAt: "2023-03-01T12:00:00Z",
+    updatedAt: "2023-03-01T12:00:00Z",
+    imageUrl: "https://example.com/pasta.jpg"
+  })
+  recipe2: recipe_insert(data: {
+    id: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+    creator: {id: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22"},
+    title: "Spicy Chicken Stir-fry",
+    description: "Quick and flavorful stir-fry with a kick.",
+    category: "Asian",
+    prepTimeMinutes: 20,
+    cookTimeMinutes: 15,
+    servings: 2,
+    createdAt: "2023-03-05T18:00:00Z",
+    updatedAt: "2023-03-05T18:00:00Z",
+    imageUrl: "https://example.com/stirfry.jpg"
+  })
+  ingredient1: ingredient_insert(data: {
+    recipe: {id: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33"},
+    name: "Spaghetti",
+    quantity: 200,
+    unit: "g"
+  })
+  ingredient2: ingredient_insert(data: {
+    recipe: {id: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33"},
+    name: "Canned Tomatoes",
+    quantity: 400,
+    unit: "g"
+  })
+  ingredient3: ingredient_insert(data: {
+    recipe: {id: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44"},
+    name: "Chicken Breast",
+    quantity: 300,
+    unit: "g"
+  })
+  ingredient4: ingredient_insert(data: {
+    recipe: {id: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44"},
+    name: "Bell Peppers",
+    quantity: 2,
+    unit: "pieces"
+  })
+  step1: step_insert(data: {
+    recipe: {id: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33"},
+    stepNumber: 1,
+    instruction: "Boil water for pasta.",
+    durationMinutes: 10
+  })
+  step2: step_insert(data: {
+    recipe: {id: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33"},
+    stepNumber: 2,
+    instruction: "Cook pasta according to package directions.",
+    durationMinutes: 10
+  })
+  step3: step_insert(data: {
+    recipe: {id: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44"},
+    stepNumber: 1,
+    instruction: "Slice chicken and vegetables.",
+    durationMinutes: 10
+  })
+  step4: step_insert(data: {
+    recipe: {id: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44"},
+    stepNumber: 2,
+    instruction: "Stir-fry chicken until cooked through.",
+    durationMinutes: 7
+  })
+  rating1: rating_insert(data: {
+    recipe: {id: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33"},
+    user: {id: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22"},
+    ratingValue: 5,
+    comment: "Absolutely delicious and easy to make!",
+    createdAt: "2023-03-02T14:30:00Z"
+  })
+  rating2: rating_insert(data: {
+    recipe: {id: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44"},
+    user: {id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"},
+    ratingValue: 4,
+    comment: "Good stir-fry, a bit too spicy for my taste.",
+    createdAt: "2023-03-06T19:15:00Z"
+  })
+}

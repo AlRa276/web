@@ -1,0 +1,41 @@
+type User @table {
+  displayName: String!
+  email: String
+  photoUrl: String
+  createdAt: Timestamp!
+}
+
+type Recipe @table {
+  creator: User!
+  title: String!
+  description: String!
+  prepTimeMinutes: Int!
+  cookTimeMinutes: Int!
+  servings: Int!
+  imageUrl: String
+  category: String
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+}
+
+type Ingredient @table {
+  recipe: Recipe!
+  name: String!
+  quantity: Float!
+  unit: String!
+}
+
+type Step @table {
+  recipe: Recipe!
+  stepNumber: Int!
+  instruction: String!
+  durationMinutes: Int!
+}
+
+type Rating @table {
+  user: User!
+  recipe: Recipe!
+  ratingValue: Int!
+  comment: String
+  createdAt: Timestamp!
+}

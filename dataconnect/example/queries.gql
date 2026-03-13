@@ -1,0 +1,79 @@
+# Operation 1: Create a new user (public access)
+mutation CreateUser($displayName: String!, $email: String, $photoUrl: String) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it creates a new user, which doesn't expose sensitive data from other users.") {
+  user_insert(data: {
+    id_expr: "auth.uid",
+    displayName: $displayName,
+    email: $email,
+    photoUrl: $photoUrl,
+    createdAt_expr: "request.time"
+  })
+}
+
+# Operation 2: Get all recipes created by the current user (user-level access)
+query GetMyRecipes @auth(level: USER) {
+  recipes(where: { creatorId: { eq_expr: "auth.uid" } }) {
+    id
+    title
+    description
+    createdAt
+    imageUrl
+  }
+}
+
+# Operation 3: Add a new recipe (user-level access)
+mutation AddRecipe(
+  $title: String!,
+  $description: String!,
+  $prepTimeMinutes: Int!,
+  $cookTimeMinutes: Int!,
+  $servings: Int!,
+  $category: String,
+  $imageUrl: String
+) @auth(level: USER) {
+  recipe_insert(data: {
+    creatorId_expr: "auth.uid",
+    title: $title,
+    description: $description,
+    prepTimeMinutes: $prepTimeMinutes,
+    cookTimeMinutes: $cookTimeMinutes,
+    servings: $servings,
+    category: $category,
+    imageUrl: $imageUrl,
+    createdAt_expr: "request.time",
+    updatedAt_expr: "request.time"
+  })
+}
+
+# Operation 4: Get a specific recipe and its ingredients and steps (public access)
+query GetRecipeDetails($recipeId: UUID!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as recipe details are intended to be publicly viewable.") {
+  recipe(id: $recipeId) {
+    id
+    title
+    description
+    category
+    prepTimeMinutes
+    cookTimeMinutes
+    servings
+    imageUrl
+    creator {
+      displayName
+    }
+    ingredients_on_recipe {
+      name
+      quantity
+      unit
+    }
+    steps_on_recipe(orderBy: [{stepNumber: ASC}]) {
+      stepNumber
+      instruction
+      durationMinutes
+    }
+    ratings_on_recipe {
+      ratingValue
+      comment
+      user {
+        displayName
+      }
+    }
+  }
+}
